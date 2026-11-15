@@ -100,13 +100,14 @@ def process_billing(today=None, dry_run=False):
     today = today or timezone.localdate()
     report = {
         "date": today.isoformat(), "dry_run": dry_run,
-        "reminders": [], "late_fees": [], "disabled": [], "errors": [],
+        "reminders": [], "late_fees": [], "disabled": [], "errors": [], "warnings": [],
     }
 
     learners = LearnerBilling.objects.filter(
         status=LearnerBilling.STATUS_ACTIVE,
         cycle_day__isnull=False,
         last_paid_at__isnull=False,
+        learner__is_staff=False,          # admin accounts are never billed
     ).select_related("learner", "learner__learner_profile")
 
     for b in learners:
@@ -130,15 +131,21 @@ def process_billing(today=None, dry_run=False):
                     log.exception("Reminder failed for %s", who)
                     report["errors"].append(f"{who}: {exc}")
 
+        # safety rule: no late fee and no disable unless the reminder for this
+        # due date was actually sent (e.g. the daily job missed the reminder days)
+        reminded = b.reminder_sent_for == due
+        if today > due and not reminded:
+            report["warnings"].append(f"{who}: reminder for {due} was never sent - no late fee or disable")
+
         # 2. late fee: 3+ days after the due date, once per due date
-        if today >= due + timedelta(days=LATE_FEE_DAYS_AFTER) and b.late_fee_applied_for != due:
+        if reminded and today >= due + timedelta(days=LATE_FEE_DAYS_AFTER) and b.late_fee_applied_for != due:
             b.late_fee_owed = settings.LATE_FEE
             b.late_fee_applied_for = due
             changed += ["late_fee_owed", "late_fee_applied_for"]
             report["late_fees"].append(who)
 
         # 3. disable: 7+ days after the due date (late fee stays owed)
-        if today >= due + timedelta(days=DISABLE_DAYS_AFTER):
+        if reminded and today >= due + timedelta(days=DISABLE_DAYS_AFTER):
             b.status = LearnerBilling.STATUS_DISABLED
             b.status_changed_at = timezone.now()
             changed += ["status", "status_changed_at"]
