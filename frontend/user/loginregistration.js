@@ -99,6 +99,7 @@
     const f=e.target;
     const fields={
       learnerName:f.learnerName,
+      learnerGender:f.learnerGender,
       learnerDob:f.learnerDob,
       learnerGrade:f.learnerGrade,
       learnerProvince:f.learnerProvince,
@@ -106,6 +107,7 @@
       learnerWhatsapp:f.learnerWhatsapp,
       learnerEmail:f.learnerEmail,
       guardianName:f.guardianName,
+      guardianGender:f.guardianGender,
       guardianWhatsapp:f.guardianWhatsapp,
       guardianEmail:f.guardianEmail,
       password:document.getElementById('regPassword'),
@@ -121,6 +123,10 @@
     const dobVal=fields.learnerDob.value;
     const dobBad = !dobVal || (new Date(dobVal) > new Date());
     markInvalid(fields.learnerDob,dobBad); if(dobBad) ok=false;
+    // gender (learner + guardian)
+    ['learnerGender','guardianGender'].forEach(k=>{
+      const bad=!fields[k].value; markInvalid(fields[k],bad); if(bad) ok=false;
+    });
     // grade
     const gradeBad=!fields.learnerGrade.value; markInvalid(fields.learnerGrade,gradeBad); if(gradeBad) ok=false;
     // province
@@ -157,12 +163,14 @@
           email: fields.learnerEmail.value.trim(),
           password: fields.password.value,
           name: fields.learnerName.value.trim(),
+          gender: fields.learnerGender.value,
           date_of_birth: fields.learnerDob.value,
           grade: fields.learnerGrade.value,
           school: fields.learnerSchool.value.trim(),
           province: fields.learnerProvince.value,
           whatsapp: fields.learnerWhatsapp.value.trim(),
           guardian_name: fields.guardianName.value.trim(),
+          guardian_gender: fields.guardianGender.value,
           guardian_whatsapp: fields.guardianWhatsapp.value.trim(),
           guardian_email: fields.guardianEmail.value.trim(),
         }),

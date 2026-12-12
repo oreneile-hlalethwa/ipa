@@ -197,6 +197,7 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "http://127.0.0.1:5500/frontend").rstri
 
 # shared secret cron-job.org sends in the X-Cron-Secret header
 CRON_SECRET = os.getenv("CRON_SECRET", "")
+PASSWORD_RESET_TIMEOUT = 3600   # reset links expire after 1 hour
 
 # ---------------------------------------------------------------------------
 # Production security (only when DEBUG is off)

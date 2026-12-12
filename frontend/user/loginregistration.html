@@ -62,7 +62,7 @@
 
         <div class="field-row">
           <label class="check"><input type="checkbox" id="remember"><span>Remember me</span></label>
-          <a href="#" class="text-link">Forgot password?</a>
+          <a href="#" class="text-link" id="forgotLink">Forgot password?</a>
         </div>
 
         <button type="submit" class="btn-submit">
@@ -123,7 +123,19 @@
                 <input type="date" id="learnerDob" name="learnerDob" required>
               </div>
             </div>
-            <div class="field"></div>
+            <div class="field">
+              <label for="learnerGender">Gender</label>
+              <div class="input-wrap select-field">
+                <svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+                <select id="learnerGender" name="learnerGender" required>
+                  <option value="" disabled selected>Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+                <svg class="fi-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
           </div>
 
           <div class="field-2">
@@ -179,11 +191,26 @@
             Guardian details
           </div>
 
-          <div class="field">
-            <label for="guardianName">Name</label>
-            <div class="input-wrap">
-              <svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-              <input type="text" id="guardianName" name="guardianName" placeholder="Name and surname" autocomplete="name" required>
+          <div class="field-2">
+            <div class="field">
+              <label for="guardianName">Name</label>
+              <div class="input-wrap">
+                <svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+                <input type="text" id="guardianName" name="guardianName" placeholder="Name and surname" autocomplete="name" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="guardianGender">Gender</label>
+              <div class="input-wrap select-field">
+                <svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+                <select id="guardianGender" name="guardianGender" required>
+                  <option value="" disabled selected>Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+                <svg class="fi-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
             </div>
           </div>
 
@@ -253,6 +280,7 @@
 
 <script src="../config.js"></script>
 <script src="api.js"></script>
+<script src="../forgotpassword.js"></script>
 <script src="loginregistration.js"></script>
 </body>
 </html>

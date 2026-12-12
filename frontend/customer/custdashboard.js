@@ -50,6 +50,9 @@
     if(status==='disabled') return '<span class="badge noproof">Disabled</span>';
     return '<span class="pkg-tag">\u2014</span>';
   }
+  function genderLabel(g){
+    return {male:'Male', female:'Female', other:'Other'}[g] || '';
+  }
   function billingLabel(status){
     return {active:'Active', optedout:'Opted out', disabled:'Disabled (unpaid)'}[status] || 'No payments yet';
   }
@@ -131,9 +134,9 @@
 
     // contact / profile
     document.getElementById('mContact').innerHTML=
-      ci('Date of birth', s.date_of_birth)+ci('Learner WhatsApp', s.whatsapp)+ci('Learner email', s.email)+
+      ci('Gender', genderLabel(s.gender))+ci('Date of birth', s.date_of_birth)+ci('Learner WhatsApp', s.whatsapp)+ci('Learner email', s.email)+
       ci('School', s.school)+ci('Province', s.province)+
-      ci('Guardian', s.guardian_name)+ci('Guardian WhatsApp', s.guardian_whatsapp)+ci('Guardian email', s.guardian_email)+
+      ci('Guardian', s.guardian_name)+ci('Guardian gender', genderLabel(s.guardian_gender))+ci('Guardian WhatsApp', s.guardian_whatsapp)+ci('Guardian email', s.guardian_email)+
       ci('Billing status', billingLabel(s.billing_status))+
       ci('Payment day', s.cycle_day ? 'Day '+s.cycle_day+' of each month' : '')+
       ci('Late fee owed', s.late_fee_owed ? money(s.late_fee_owed) : 'None');

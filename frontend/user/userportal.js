@@ -372,6 +372,8 @@
       const p = await res.json();
       const set=(id,val)=>{ const el=document.getElementById(id); if(el!=null && val!=null) el.value=val; };
       set('eiName', p.name);
+      set('eiGender', p.gender || 'other');
+      set('eiGuardianGender', p.guardian_gender || 'other');
       set('eiDob', p.date_of_birth);
       set('eiGrade', p.grade);
       set('eiSchool', p.school);
@@ -388,6 +390,8 @@
     e.preventDefault();
     const data={
       name:document.getElementById('eiName').value.trim(),
+      gender:document.getElementById('eiGender').value,
+      guardian_gender:document.getElementById('eiGuardianGender').value,
       date_of_birth:document.getElementById('eiDob').value,
       grade:document.getElementById('eiGrade').value,
       school:document.getElementById('eiSchool').value.trim(),

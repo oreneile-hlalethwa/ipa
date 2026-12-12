@@ -55,6 +55,12 @@ class User(AbstractUser):
 class LearnerProfile(models.Model):
     """Learner details, editable from the portal's 'Edit info' panel."""
 
+    GENDER_CHOICES = [
+        ("male", "Male"),
+        ("female", "Female"),
+        ("other", "Other"),
+    ]
+
     GRADE_CHOICES = [
         ("8", "Grade 8"),
         ("9", "Grade 9"),
@@ -82,6 +88,7 @@ class LearnerProfile(models.Model):
 
     # learner details
     name = models.CharField(max_length=150)
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES, default="other")
     date_of_birth = models.DateField(null=True, blank=True)
     grade = models.CharField(max_length=20, choices=GRADE_CHOICES)
     school = models.CharField(max_length=200)
@@ -90,6 +97,7 @@ class LearnerProfile(models.Model):
 
     # guardian details
     guardian_name = models.CharField(max_length=150)
+    guardian_gender = models.CharField(max_length=10, choices=GENDER_CHOICES, default="other")
     guardian_whatsapp = models.CharField(max_length=30)
     guardian_email = models.EmailField()
 

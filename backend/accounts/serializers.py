@@ -14,6 +14,7 @@ class RegisterSerializer(serializers.Serializer):
 
     # learner details
     name = serializers.CharField(max_length=150)
+    gender = serializers.ChoiceField(choices=LearnerProfile.GENDER_CHOICES)
     date_of_birth = serializers.DateField()
     grade = serializers.CharField(max_length=20)
     school = serializers.CharField(max_length=200)
@@ -22,6 +23,7 @@ class RegisterSerializer(serializers.Serializer):
 
     # guardian details
     guardian_name = serializers.CharField(max_length=150)
+    guardian_gender = serializers.ChoiceField(choices=LearnerProfile.GENDER_CHOICES)
     guardian_whatsapp = serializers.CharField(max_length=30)
     guardian_email = serializers.EmailField()
 
@@ -39,12 +41,14 @@ class RegisterSerializer(serializers.Serializer):
         LearnerProfile.objects.create(
             user=user,
             name=validated_data["name"],
+            gender=validated_data["gender"],
             date_of_birth=validated_data["date_of_birth"],
             grade=validated_data["grade"],
             school=validated_data["school"],
             province=validated_data["province"],
             whatsapp=validated_data["whatsapp"],
             guardian_name=validated_data["guardian_name"],
+            guardian_gender=validated_data["guardian_gender"],
             guardian_whatsapp=validated_data["guardian_whatsapp"],
             guardian_email=validated_data["guardian_email"],
         )
@@ -83,8 +87,8 @@ class LearnerProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = LearnerProfile
         fields = [
-            "email", "name", "date_of_birth", "grade", "school", "province", "whatsapp",
-            "guardian_name", "guardian_whatsapp", "guardian_email", "registration_paid",
+            "email", "name", "gender", "date_of_birth", "grade", "school", "province", "whatsapp",
+            "guardian_name", "guardian_gender", "guardian_whatsapp", "guardian_email", "registration_paid",
             "billing_status", "late_fee_owed",
         ]
 
@@ -102,3 +106,17 @@ class LearnerProfileSerializer(serializers.ModelSerializer):
         # name/date_of_birth/grade/school/province are edited from the portal's Edit info panel;
         # the rest are read-only there
         read_only_fields = ["whatsapp", "guardian_name", "guardian_whatsapp", "guardian_email"]
+
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    """Step 1 of 'Forgot password': the email to send the reset link to."""
+
+    email = serializers.EmailField()
+
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    """Step 2: the uid + token from the emailed link, and the new password."""
+
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    password = serializers.CharField(write_only=True, min_length=6)

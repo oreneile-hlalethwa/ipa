@@ -81,12 +81,14 @@ class AdminStudentSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     email = serializers.EmailField(read_only=True)
     name = serializers.SerializerMethodField()
+    gender = serializers.SerializerMethodField()
     date_of_birth = serializers.SerializerMethodField()
     grade = serializers.SerializerMethodField()
     school = serializers.SerializerMethodField()
     province = serializers.SerializerMethodField()
     whatsapp = serializers.SerializerMethodField()
     guardian_name = serializers.SerializerMethodField()
+    guardian_gender = serializers.SerializerMethodField()
     guardian_whatsapp = serializers.SerializerMethodField()
     guardian_email = serializers.SerializerMethodField()
     enrolments = serializers.SerializerMethodField()
@@ -102,6 +104,8 @@ class AdminStudentSerializer(serializers.Serializer):
 
     def get_name(self, obj):
         p = self._p(obj); return p.name if p else ""
+    def get_gender(self, obj):
+        p = self._p(obj); return p.gender if p else ""
     def get_date_of_birth(self, obj):
         p = self._p(obj); return p.date_of_birth if p else None
     def get_grade(self, obj):
@@ -114,6 +118,8 @@ class AdminStudentSerializer(serializers.Serializer):
         p = self._p(obj); return p.whatsapp if p else ""
     def get_guardian_name(self, obj):
         p = self._p(obj); return p.guardian_name if p else ""
+    def get_guardian_gender(self, obj):
+        p = self._p(obj); return p.guardian_gender if p else ""
     def get_guardian_whatsapp(self, obj):
         p = self._p(obj); return p.guardian_whatsapp if p else ""
     def get_guardian_email(self, obj):
